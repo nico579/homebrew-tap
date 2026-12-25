@@ -1,0 +1,52 @@
+name: Tests
+
+# Installe la formule comme le ferait n'importe qui, et désentrelace une petite vidéo. Pas sur un Mac à puce
+# Intel : Homebrew y compilerait ffmpeg.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qtgmc:
+    name: qtgmc sur ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-26.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Trouver Homebrew, ou l'installer
+        if: runner.os == 'Linux'
+        run: |
+          B=/home/linuxbrew/.linuxbrew/bin
+          [ -x $B/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          echo $B >> "$GITHUB_PATH"
+
+      - name: Poser la formule dans un dépôt local
+        run: |
+          brew tap-new --no-git nico579/tap
+          cp Formula/qtgmc.rb "$(brew --repository nico579/tap)/Formula/"
+
+      - name: L'installer et l'essayer
+        run: |
+          brew install nico579/tap/qtgmc
+          brew test nico579/tap/qtgmc
+
+      # brew audit interroge GitHub. Sans jeton, il partage 60 questions par heure avec toutes les machines qui ont
+      # la même adresse, et échoue quand elles sont épuisées.
+      - name: La contrôler
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+        run: |
+          brew trust nico579/tap
+          brew style nico579/tap/qtgmc
+          brew audit --strict --online nico579/tap/qtgmc
