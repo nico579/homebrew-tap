@@ -12,23 +12,23 @@ class Qtgmc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.4.1/qtgmc-macos-arm64.zip"
-      sha256 "5ef24f0a1c2adb1b15ae48ef23ce6233b44f8daa59a9bedc3f7c3e6c7d2b5956"
+      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.5.0/qtgmc-macos-arm64.zip"
+      sha256 "649d1a65b5d54a67583c30bd6976cab2efecf335d21c280b7f1366acb3de017e"
     end
     on_intel do
-      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.4.1/qtgmc-macos-x86_64.zip"
-      sha256 "582a1226601011c188e90bee5317b0cfda07c38c2b98e8916c343867c7e17fdb"
+      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.5.0/qtgmc-macos-x86_64.zip"
+      sha256 "7fe6508648910cca19d3df977d4b36f6541900ab597e9f322a8914583b3dae8d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.4.1/qtgmc-linux-arm64.tar.gz"
-      sha256 "9a85144726fbad423ba472ae959be9d3817310d9e4cf48fdc07b121ebf318f82"
+      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.5.0/qtgmc-linux-arm64.tar.gz"
+      sha256 "4c6a23ea1726ff28f184dddaee0389a286ae478b58bac611e655f9265f9fcbe1"
     end
     on_intel do
-      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.4.1/qtgmc-linux-x86_64.tar.gz"
-      sha256 "ad5fa484a532e43f16e814ecb8e6656e98bcd16a1a115c17e786d548bfc28e7d"
+      url "https://github.com/nico579/qtgmc-rs/releases/download/v0.5.0/qtgmc-linux-x86_64.tar.gz"
+      sha256 "8a9799758609dd7e83282a42430b0b9b07d4fe4ca507162d7c1029c43468ac38"
     end
   end
 
